@@ -222,3 +222,8 @@ databaseChangeLog:
         - sql:
             dbms: postgresql 
             sql: SELECT setval('products_id_seq', (SELECT COALESCE(MAX(id), 1) FROM products))
+
+  - include:
+      file: db/changelog/changes/003-demo-products.yaml
+      relativeToChangelogFile: false
+      contextFilter: "@demo"
