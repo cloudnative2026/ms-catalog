@@ -1,0 +1,26 @@
+# Demo catalog (Chilean fast food, CLP). Runs only with the 'demo' Liquibase context.
+databaseChangeLog:
+  - changeSet:
+      id: 003-demo-products
+      author: pedidos360
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO products (id, name, description, price, stock, image_url, active, version) VALUES
+              (207, 'Completo Italiano', 'Vienesa en pan de completo con palta, tomate picado y mayonesa casera.', 3200.00, 60, 'https://images.unsplash.com/photo-1541214113241-21578d2d9b62?w=500', TRUE, 0),
+              (208, 'Completo Dinámico', 'Vienesa con palta, tomate, americana, chucrut y salsa verde.', 3600.00, 48, 'https://images.unsplash.com/photo-1619740455993-9e612b1af08a?w=500', TRUE, 0),
+              (209, 'Churrasco Italiano', 'Carne de vacuno laminada a la plancha con palta, tomate y mayonesa en pan frica.', 6900.00, 35, 'https://images.unsplash.com/photo-1553909489-cd47e0907980?w=500', TRUE, 0),
+              (210, 'Barros Luco', 'Churrasco de vacuno con queso mantecoso derretido en marraqueta tostada.', 7200.00, 4, 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500', TRUE, 0),
+              (211, 'Lomito Palta', 'Lomito de cerdo asado con palta molida en pan frica. Vuelve en temporada.', 7500.00, 10, 'https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=500', FALSE, 0),
+              (212, 'Anticucho con Papas', 'Brocheta de vacuno, pimentón y cebolla a la parrilla con papas fritas.', 8500.00, 18, 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500', TRUE, 0),
+              (213, 'Empanada de Queso Frita', 'Empanada frita rellena de queso mantecoso, crujiente y dorada.', 2500.00, 3, 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500', TRUE, 0),
+              (214, 'Empanada de Pino Horneada', 'Pino de carne, cebolla, huevo duro, aceituna y pasas, horneada en horno de barro.', 3200.00, 0, NULL, TRUE, 0),
+              (215, 'Mote con Huesillo', 'Bebida tradicional de durazno deshidratado con mote de trigo, bien helada.', 2500.00, 5, NULL, TRUE, 0),
+              (216, 'Jugo Natural de Frambuesa', 'Jugo de frambuesa recién licuado, 500 ml.', 3000.00, 22, 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=500', TRUE, 0),
+              (217, 'Jugo Natural de Naranja', 'Naranjas exprimidas al momento, 500 ml.', 2800.00, 0, 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500', TRUE, 0),
+              (218, 'Té Helado de Limón', 'Té negro helado con limón y menta. Descontinuado.', 2200.00, 15, 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500', FALSE, 0),
+              (219, 'Agua Mineral sin Gas 500 ml', 'Agua mineral natural sin gas.', 1300.00, 120, 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=500', TRUE, 0),
+              (220, 'Café Americano', 'Café de grano recién molido, 12 oz.', 2200.00, 2, 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500', TRUE, 0)
+        - sql:
+            dbms: postgresql
+            sql: SELECT setval(pg_get_serial_sequence('products', 'id'), (SELECT MAX(id) FROM products))
