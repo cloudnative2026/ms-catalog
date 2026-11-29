@@ -21,6 +21,3 @@ databaseChangeLog:
               (218, 'Té Helado de Limón', 'Té negro helado con limón y menta. Descontinuado.', 2200.00, 15, 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500', FALSE, 0),
               (219, 'Agua Mineral sin Gas 500 ml', 'Agua mineral natural sin gas.', 1300.00, 120, 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=500', TRUE, 0),
               (220, 'Café Americano', 'Café de grano recién molido, 12 oz.', 2200.00, 2, 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500', TRUE, 0)
-        - sql:
-            dbms: postgresql
-            sql: SELECT setval(pg_get_serial_sequence('products', 'id'), (SELECT MAX(id) FROM products))
