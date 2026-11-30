@@ -103,6 +103,7 @@ jobs:
                 --protocol=TCP \
                 --connect-timeout=15 \
                 --ssl-mode=REQUIRED \
+                --execute="CREATE DATABASE IF NOT EXISTS catalog_db;"
 
             echo "Stopping previous container..."
 
